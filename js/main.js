@@ -1,0 +1,1 @@
+console.log("JavaScript dosyasının bağlandığını test etme");
