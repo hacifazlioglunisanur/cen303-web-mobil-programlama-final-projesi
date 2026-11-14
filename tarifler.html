@@ -19,6 +19,21 @@
         </header>
         <main>
             <h1>Tüm Tatlı Tarifler ve Yapım Aşamaları</h1>
+            <div class="arama">
+                <label for="tarif-arama">Tariflerde ara:</label>
+                <input type="search" id="tarif-arama" name="tarif-arama" placeholder="tariflerde ara..">
+            </div>
+            <div class="tur-secme">
+                <label for="kategori-secme">Aradığınız Tatlının Kategorisini Seçin:</label>
+                <select id="kategori-secme" name="kategori-secme">
+                    <option value="tumu">Tümü</option>
+                    <option value="serbetli">Şerbetli Tatlılar</option>
+                    <option value="sutlu">Sütlü Tatlılar</option>
+                    <option value="cikolatali">Çikolatalı Tatlılar</option>
+                    <option value="pasta-kek">Pasta ve Kekler</option>
+                    <option value="kurabiye">Kurabiyeler</option>
+                </select>
+            </div>
         </main>
         <footer>Tüm haklar Tatlıcı Şef'e aittir</footer>
         <script src = "js/main.js" defer></script>
