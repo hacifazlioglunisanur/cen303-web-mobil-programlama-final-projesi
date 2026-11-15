@@ -4,7 +4,7 @@
      "kategori":"cikolatali",
      "sure":"Hazırlık 25dk,Pişirme 25dk",
      "porsiyon":"4-6 Kişilik",
-     "aciklama":"Unutamayacağınız tam kıvamında orijinal brownie tarifi.",
+     "aciklama":"İçi Akışkan Çikolatalı Brownie Tarifi",
      "malzemeler":["150 gram tereyağı",
                    "150 gram bitter çikolata",
                    "130 gram sütlü çikolata",
@@ -26,6 +26,36 @@
                 "Dinlendirdikçe browniemizin kıvamı daha iyi olacaktır."
                ],
      "gorsel":"img/brownie.jpg",
-     "gorselAlt":"Fırından Yeni Çıkarılmış Brownie Görseli"
+     "gorselAlt":"Sunum Tepsisinde Üst Üste Duran Brownie'ler"
+    },
+    {"id":2,
+     "ad":"Chocolate Chip Cookie",
+     "kategori":"kurabiye",
+     "sure":"Hazırlık 15dk,Pişirme 10dk",
+     "porsiyon":"4-6 Kişilik",
+     "aciklama":"Dışı Çıtır İçi Yumaşacık Cookie Tarifi",
+     "malzemeler":["115 gram tereyağı",
+                   "160 gram toz şeker",
+                   "1 yumurta",
+                   "180 gram un",
+                   "1 paket vanilya",
+                   "Yarım çay kaşığı karbonat",
+                   "Yarım çay kaşığı tuz",
+                   "170-180 gram iri doğranmış sütlü çikolata(sevdiğiniz çikolata çeşitine göre değiştirebilirsiniz)"
+                  ],
+     "yapilis":["Tereyağını uygun bir tencereye alıp eritiyoruz.",
+                "Tereyağımız karamelize olduktan sonra ocaktan alıp ılımaya bırakıyoruz.",
+                "Ilınan tereyağımızın üzerine şekeri ekleyip çırpıyoruz.",
+                "Ardından karışımımıza yumurtamızı ve vanilyamızı da ekleyip güzelce karıştıralım.",
+                "Şimdi de un, karbonat ve tuzumuzu ekleyip karıştıralım.",
+                "Ardından doğranmış çikolatalarımızı hamurumuza döküp karıştıralım.",
+                "Hamurumuzu dolapta en az bir saat dinlendirelim.",
+                "Dinlenen hamurumuzdan ceviz büyüklüğünde toplar ayırıp yağlı kağıt serdiğimiz tepsiye dizelim.",
+                "Son olarak önceden ısıtılmış 175 derecelik fırında 10-12 dakika pişirelim.",
+                "Pişen cookielerimizi tezgahta 10 dakika bekletelim ardından istediğiniz sunumla servis edebilirsiniz."
+               ],
+     "gorsel":"img/chocolate-chip-cookie.jpg",
+     "gorselAlt":"Yağlı Kağıt Üzerinde Bulunan Chocolate Chip Cookie'ler"
+
     }
 ]
