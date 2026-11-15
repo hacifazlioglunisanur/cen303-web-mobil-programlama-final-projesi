@@ -1,0 +1,31 @@
+[
+    {"id":1,
+     "ad":"Brownie",
+     "kategori":"cikolatali",
+     "sure":"Hazırlık 25dk,Pişirme 25dk",
+     "porsiyon":"4-6 Kişilik",
+     "aciklama":"Unutamayacağınız tam kıvamında orijinal brownie tarifi.",
+     "malzemeler":["150 gram tereyağı",
+                   "150 gram bitter çikolata",
+                   "130 gram sütlü çikolata",
+                   "3 yumurta",
+                   "1 su bardağı toz şeker",
+                   "1 su bardağı un"
+                  ],
+     "yapilis":["150 gram tereyağını benmari usulü eritiyoruz.",
+                "Ardından 280 gram bitter ve sütlü çikolatayı küçük parçalar halinde kesiyoruz.",
+                "Erittiğimiz tereyağının üzerine kestiğimiz çikolataları ekliyoruz.",
+                "Çikolata tamamen eriyip sos kıvamına geldiğinde ocaktan alıyoruz.",
+                "Hemen ardından başka bir kaba yumurtayı ve toz şekeri alıp çırpıyoruz.",
+                "Yumurta ve şeker karışımının rengi beyazlaşınca hazırladığımız çikolatalı tereyağı karışımını ekliyoruz.",
+                "Çikolata iyice karıştıktan sonra unu karışıma ekliyoruz.",
+                "Ardından spatulayla unu iyice hamura yediriyoruz. Karışımı havasını söndürmemeye dikkat edelim bu aşamada.",
+                "Unun tamamen karıştığına emin olduktan sonra hamurumuzu yağlı kağıtla kapladığımız borcamımıza yayarak döküyoruz.",
+                "Hemen ardından önceden ısıtılmış 180 derecelik fansız fırında browniemizin üzeri çatlayana kadar 20-25 dakika pişiriyoruz. Pişme süresi fırından fırına değişebilir.",
+                "Fırından çıkardığımız browniemizi oda ısısında 1 saat kadar dinlendiriyoruz ve ardından istediğiniz sunumla servis edebilirsiniz.",
+                "Dinlendirdikçe browniemizin kıvamı daha iyi olacaktır."
+               ],
+     "gorsel":"img/brownie.jpg",
+     "gorselAlt":"Fırından Yeni Çıkarılmış Brownie Görseli"
+    }
+]
