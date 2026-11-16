@@ -57,5 +57,11 @@
      "gorsel":"img/chocolate-chip-cookie.jpg",
      "gorselAlt":"Yağlı Kağıt Üzerinde Bulunan Chocolate Chip Cookie'ler"
 
+    },
+    {
+        "id":3,
+        "ad":"Yalancı Tavuk Göğüsü",
+        "kategori":"sutlu",
+        "gorsel":"img/tavuk-gogusu.jpg"
     }
 ]
