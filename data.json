@@ -62,6 +62,24 @@
         "id":3,
         "ad":"Yalancı Tavuk Göğüsü",
         "kategori":"sutlu",
-        "gorsel":"img/tavuk-gogusu.jpg"
+        "sure":"Hazırlık 10dk,Pişirme 10dk",
+        "porsiyon":"4-6 Kişilik",
+        "aciklama":"Sütlü Tatlıların Vazgeçilmezi Yalancı Tavuk Göğüsü Tarifi",
+        "malzemeler":["175 gram tereyağı",
+                      "1 su bardağı un",
+                       "1,5 su bardağı şeker",
+                       "1 litre süt",
+                       "1 paket vanilya"
+                     ],
+        "yapilis":["Treyağımızı uygun bir tencereye alıp, kısık ateşte eritmeye başlayalım.",
+                   "Teryağımız eridikten sonra üzerine unumuzu ekleyelim ve un kokusu çıkana kadar kavuralım.",
+                   "Ardından sütümüzü yavaş yavaş tencereye dökelim, bir yandan karıştırmaya devam ederek.",
+                   "Son olarak şekerimizide ekleyip, kısa aralıklarla karıştırarak muhallebimizi pişirelim.",
+                   "Pişen muhallebimizi ocaktan alalım ve vanilyamızı ekleyip güzelce çırpalım.",
+                   "Ardından muhhallebimizi buzdolabında soğumaya bırakalım.",
+                   "Soğuyan muhallebimizi istediğiniz gibi süsledikten sonra servis edebilirsiniz."
+                  ],
+        "gorsel":"img/tavuk-gogusu.jpg",
+        "gorselAlt":"Tabakta Üzerinde Tarçın İle Servis Edilmiş Tavuk Göğüsü"
     }
 ]
