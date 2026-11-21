@@ -54,14 +54,26 @@ function tarifleriGoster(liste){
         tarifListesi.appendChild(kart);
      }
 }
+const kategoriSecme = document.getElementById("kategori-secme");
+if(kategoriSecme){
+    kategoriSecme.addEventListener("change", function(){
+        tarifleriFiltrele();
+    });
+}
 const tarifArama = document.getElementById("tarif-arama");
 if(tarifArama){
     tarifArama.addEventListener("input", function(){
-        let arananMetin = (tarifArama.value).toLocaleLowerCase("tr");
-        const arananTarifler = tumTarifler.filter(function(tarif){
-            let asilMetin = (tarif.ad).toLocaleLowerCase("tr");
-            return asilMetin.includes(arananMetin);
-        });
-        tarifleriGoster(arananTarifler); 
+        tarifleriFiltrele();
     });
+}
+function tarifleriFiltrele(){
+    let arananMetin = (tarifArama.value).toLocaleLowerCase("tr");
+    let seciliKategori = kategoriSecme.value;
+    const arananTarifler = tumTarifler.filter(function(tarif){
+        let asilMetin = (tarif.ad).toLocaleLowerCase("tr");
+        let adUyuyor = asilMetin.includes(arananMetin);
+        let kategoriUyuyor = (seciliKategori === "tumu") || (seciliKategori === tarif.kategori);
+        return adUyuyor && kategoriUyuyor;
+    });
+    tarifleriGoster(arananTarifler);
 }
