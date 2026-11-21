@@ -23,11 +23,14 @@ if(tarifListesiKutusu){
 function tarifKartiOlustur(tarif){
     const kart = document.createElement("article");
     const baslik = document.createElement("h2");
+    const favoriButton = document.createElement("button");
     const tarifGorsel = document.createElement("img");
     const tarifAciklama = document.createElement("p");
     const tarifPorsiyonu = document.createElement("p");
     const tarifSuresi = document.createElement("p");
     baslik.textContent = tarif.ad;
+    favoriButton.textContent = "Favoriye ekle";
+    favoriButton.type = "button";             
     tarifGorsel.src = tarif.gorsel;
     tarifGorsel.alt = tarif.gorselAlt;
     tarifAciklama.textContent = tarif.aciklama;
@@ -35,11 +38,25 @@ function tarifKartiOlustur(tarif){
     tarifSuresi.textContent = "Süre: " + tarif.sure;
     kart.classList.add("tarif-karti");
     baslik.classList.add("tarif-basligi");
+    favoriButton.classList.add("favori-button"); 
     tarifGorsel.classList.add("tarif-gorseli");
     tarifAciklama.classList.add("tarif-aciklamasi");
     tarifPorsiyonu.classList.add("tarif-porsiyonu");
     tarifSuresi.classList.add("tarif-suresi");
+    favoriButton.addEventListener("click", function(){
+        let favoriler = favorileriOku();
+        if(favoriler.includes(tarif.id)){
+             favoriler = favoriler.filter(function(cikarilicakId){
+                return cikarilicakId !== tarif.id;
+            });
+        }else{
+            favoriler.push(tarif.id);
+        }
+        favorileriKaydet(favoriler);
+        console.log(favoriler);
+    })
     kart.appendChild(baslik);
+    kart.appendChild(favoriButton);
     kart.appendChild(tarifGorsel);
     kart.appendChild(tarifAciklama);
     kart.appendChild(tarifPorsiyonu);
@@ -47,6 +64,13 @@ function tarifKartiOlustur(tarif){
     return kart;
 }
 function tarifleriGoster(liste){
+    let listeUzunlugu = liste.length;
+    const sonucBulunamadi = document.getElementById("sonuc-bulunamadi");
+    if (listeUzunlugu === 0){
+        sonucBulunamadi.hidden = false;
+    }else{
+        sonucBulunamadi.hidden = true;
+    }
     const tarifListesi = document.getElementById("tarif-listesi");
      tarifListesi.textContent = "";
      for(const tarif of liste){
@@ -76,4 +100,11 @@ function tarifleriFiltrele(){
         return adUyuyor && kategoriUyuyor;
     });
     tarifleriGoster(arananTarifler);
+}
+function favorileriOku(){
+    const favoriIdler = JSON.parse(localStorage.getItem("favoriTarifler")) || [];
+    return favoriIdler;
+}
+function favorileriKaydet(liste){
+    localStorage.setItem("favoriTarifler", JSON.stringify(liste));
 }
