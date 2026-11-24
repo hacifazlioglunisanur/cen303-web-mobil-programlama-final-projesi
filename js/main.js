@@ -53,8 +53,11 @@ function tarifKartiOlustur(tarif){
             favoriler.push(tarif.id);
         }
         favorileriKaydet(favoriler);
+        favoriGorunumunuGuncelle(favoriButton,favoriler.includes(tarif.id));
         console.log(favoriler);
     })
+    let guncelFavoriler = favorileriOku();
+    favoriGorunumunuGuncelle(favoriButton, guncelFavoriler.includes(tarif.id));
     kart.appendChild(baslik);
     kart.appendChild(favoriButton);
     kart.appendChild(tarifGorsel);
@@ -107,4 +110,13 @@ function favorileriOku(){
 }
 function favorileriKaydet(liste){
     localStorage.setItem("favoriTarifler", JSON.stringify(liste));
+}
+function favoriGorunumunuGuncelle(buton, favoriMi){
+    if (favoriMi){
+        buton.textContent = "Favorilerde";
+    }else{
+        buton.textContent = "Favoriye ekle";
+    }
+    buton.classList.toggle("favori-aktif",favoriMi);
+
 }
