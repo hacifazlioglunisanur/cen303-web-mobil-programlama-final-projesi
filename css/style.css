@@ -106,6 +106,25 @@ footer{
     font-size: 1.5rem;
     cursor: pointer;
 }
+.filtre-alani{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    margin-bottom: 1.5rem;
+}
+#tarif-arama, #kategori-secme{
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--ana-renk);
+    border-radius: 8px;
+    font-family: inherit;
+    background-color: white;
+}
+#tarif-arama:focus, #kategori-secme:focus{
+    outline: 2px solid var(--vurgu-rengi);
+}
+.arama label, .tur-secme label{
+    margin-right: 0.5rem;
+}
 @media (max-width: 700px){
     .menu-butonu{
         display: block;
