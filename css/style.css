@@ -72,6 +72,15 @@ footer{
     box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
     transition: transform 0.2s;
 }
+.kategori-karti{
+    background-color: var(--kart-arka-plan-rengi);
+    padding: 1rem;
+    border-radius: 12px;
+    box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+}
+.kategori-karti h3{
+    margin-top: 0;
+}
 .tarif-karti:hover{
     transform: translateY(-4px);
 }
@@ -124,6 +133,27 @@ footer{
 }
 .arama label, .tur-secme label{
     margin-right: 0.5rem;
+}
+.hero{
+    text-align: center;
+    padding: 3rem 1rem;
+}
+.kategori-listesi{
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    display: grid;
+    gap: 1.5rem;
+}
+.buton-link{
+    display: inline-block;
+    background-color: var(--vurgu-rengi);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+.buton-link:hover{
+    background-color: var(--ana-renk);
 }
 @media (max-width: 700px){
     .menu-butonu{
