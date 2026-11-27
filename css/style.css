@@ -75,3 +75,42 @@ footer{
 .tarif-karti:hover{
     transform: translateY(-4px);
 }
+.favori-button{
+    background-color: white;
+    color: var(--vurgu-rengi);
+    border: 1px solid var(--vurgu-rengi);
+    border-radius: 12px;
+    padding: 0.4rem;
+    cursor: pointer;
+    font-family: inherit;
+}
+.favori-aktif{
+    background-color: var(--vurgu-rengi);
+    color: white;
+    
+}
+.favori-button:hover{
+    background-color: #ffb6c1;
+}
+.favori-button:focus{
+    outline: 2px solid var(--ana-renk);
+}
+.favori-aktif:hover{
+    color: var(--ana-renk);
+}
+.menu-butonu{
+    display: none;
+    background-color: transparent;
+    color: white;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+@media (max-width: 700px){
+    .menu-butonu{
+        display: block;
+    }
+    nav ul{
+        display: none;
+    }
+}
