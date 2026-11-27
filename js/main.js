@@ -81,6 +81,14 @@ function tarifleriGoster(liste){
         tarifListesi.appendChild(kart);
      }
 }
+const menuButonu = document.querySelector(".menu-butonu");
+const nav = document.querySelector("nav");
+if (menuButonu){
+    menuButonu.addEventListener("click", function(){
+       let acikMi = nav.classList.toggle("nav-acik"); 
+       menuButonu.setAttribute("aria-expanded", acikMi);
+    });
+}
 const kategoriSecme = document.getElementById("kategori-secme");
 if(kategoriSecme){
     kategoriSecme.addEventListener("change", function(){
