@@ -128,3 +128,45 @@ function favoriGorunumunuGuncelle(buton, favoriMi){
     buton.classList.toggle("favori-aktif",favoriMi);
 
 }
+const iletisimFormu = document.getElementById("iletisim-formu");
+if(iletisimFormu){
+    iletisimFormu.addEventListener("submit", function(olay){
+        olay.preventDefault();
+        console.log("Form gönderildi");
+        const adSoyadAlani = document.getElementById("ad-soyad");
+        const adSoyad = adSoyadAlani.value.trim();
+        const eMailAlani = document.getElementById("email");
+        const eMail = eMailAlani.value.trim();
+        const girilenMesajAlani = document.getElementById("mesaj");
+        const girilenMesaj = girilenMesajAlani.value.trim();
+        let formGecerliMi = true;
+        if (adSoyad.length < 5){
+            hataYaz(adSoyadAlani, "Ad soyad en az 5 karakter olmalı.");
+            formGecerliMi = false;
+        }else{
+            hataYaz(adSoyadAlani, ""); 
+        }
+        if(eMail === ""){
+            hataYaz(eMailAlani, "E-posta boş bırakılamaz.");
+            formGecerliMi = false;
+        }
+        else if(!eMail.includes("@")){
+            hataYaz(eMailAlani, "Geçerli bir e-posta adresi girin.");
+            formGecerliMi = false;
+        }else{
+            hataYaz(eMailAlani, "");
+        }
+        if(girilenMesaj.length < 30){
+            hataYaz(girilenMesajAlani, "Mesaj en az 30 karakter olmalı.");
+            formGecerliMi = false;
+        }else{
+            hataYaz(girilenMesajAlani, "");
+        }
+        if(formGecerliMi){ 
+            console.log("Form geçerli"); 
+        }
+    });
+}
+function hataYaz(alan,mesaj){
+    alan.nextElementSibling.textContent = mesaj;
+}
