@@ -174,3 +174,30 @@ if(iletisimFormu){
 function hataYaz(alan,mesaj){
     alan.nextElementSibling.textContent = mesaj;
 }
+const temaButonu = document.querySelector(".tema-butonu");
+if(temaButonu){
+    temaButonu.addEventListener("click", function(){
+        const koyuMu = document.documentElement.classList.toggle("koyu-tema");
+        if(koyuMu){
+           localStorage.setItem("tema", "koyu"); 
+        }else{
+            localStorage.setItem("tema", "acik");
+        }
+        temaGorunumunuGuncelle(temaButonu, koyuMu);
+    });
+}
+if(localStorage.getItem("tema") === "koyu"){
+    document.documentElement.classList.add("koyu-tema");
+    if(temaButonu){
+        temaGorunumunuGuncelle(temaButonu, true);
+    }
+}
+function temaGorunumunuGuncelle(buton, koyuMu){
+    if(koyuMu){
+        buton.textContent = "☀️";
+        buton.setAttribute("aria-label", "Açık temaya geç");
+    }else{
+        buton.textContent = "🌙";
+        buton.setAttribute("aria-label", "Koyu temaya geç");
+    }
+}
