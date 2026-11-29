@@ -54,8 +54,7 @@ function tarifKartiOlustur(tarif){
         }
         favorileriKaydet(favoriler);
         favoriGorunumunuGuncelle(favoriButton,favoriler.includes(tarif.id));
-        console.log(favoriler);
-    })
+    });
     let guncelFavoriler = favorileriOku();
     favoriGorunumunuGuncelle(favoriButton, guncelFavoriler.includes(tarif.id));
     kart.appendChild(baslik);
@@ -132,7 +131,8 @@ const iletisimFormu = document.getElementById("iletisim-formu");
 if(iletisimFormu){
     iletisimFormu.addEventListener("submit", function(olay){
         olay.preventDefault();
-        console.log("Form gönderildi");
+        const basariMesaji = document.querySelector(".basarili");
+        basariMesaji.textContent = "";
         const adSoyadAlani = document.getElementById("ad-soyad");
         const adSoyad = adSoyadAlani.value.trim();
         const eMailAlani = document.getElementById("email");
@@ -163,8 +163,12 @@ if(iletisimFormu){
             hataYaz(girilenMesajAlani, "");
         }
         if(formGecerliMi){ 
-            console.log("Form geçerli"); 
+            basariMesaji.textContent = "Mesajınız alındı, teşekkür ederiz!";
+            iletisimFormu.reset();
         }
+    });
+    iletisimFormu.addEventListener("input", function(){
+        document.querySelector(".basarili").textContent = "";
     });
 }
 function hataYaz(alan,mesaj){
