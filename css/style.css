@@ -11,6 +11,8 @@
     --govde-yazi-tipi: "Plus Jakarta Sans", sans-serif;
     --hata-rengi:rgb(192, 38, 59);
     --basari-rengi:rgb(34, 139, 84);
+    --alan-arka-plan-rengi: rgb(255, 255, 255);
+    --vurgu-acik-rengi: rgb(255, 182, 193);
 }
 body{
     background-color: var(--arka-plan-rengi);
@@ -87,7 +89,7 @@ footer{
     transform: translateY(-4px);
 }
 .favori-button{
-    background-color: white;
+    background-color: var(--alan-arka-plan-rengi);
     color: var(--vurgu-rengi);
     border: 1px solid var(--vurgu-rengi);
     border-radius: 12px;
@@ -101,7 +103,7 @@ footer{
     
 }
 .favori-button:hover{
-    background-color: #ffb6c1;
+    background-color: var(--vurgu-acik-rengi);
 }
 .favori-button:focus{
     outline: 2px solid var(--ana-renk);
@@ -128,7 +130,7 @@ footer{
     border: 1px solid var(--ana-renk);
     border-radius: 8px;
     font-family: inherit;
-    background-color: white;
+    background-color: var(--alan-arka-plan-rengi);
 }
 #tarif-arama:focus, #kategori-secme:focus{
     outline: 2px solid var(--vurgu-rengi);
@@ -177,7 +179,7 @@ form{
     border: 1px solid var(--ana-renk);
     border-radius: 8px;
     font-family: inherit;
-    background-color: white;
+    background-color: var(--alan-arka-plan-rengi);
 }
 .form-group input:focus, .form-group textarea:focus{
     outline: 2px solid var(--vurgu-rengi);
