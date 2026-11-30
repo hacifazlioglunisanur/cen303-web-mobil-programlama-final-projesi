@@ -28,6 +28,7 @@ function tarifKartiOlustur(tarif){
     const tarifAciklama = document.createElement("p");
     const tarifPorsiyonu = document.createElement("p");
     const tarifSuresi = document.createElement("p");
+    const detayButton = document.createElement("button");
     baslik.textContent = tarif.ad;
     favoriButton.textContent = "Favoriye ekle";
     favoriButton.type = "button";             
@@ -36,6 +37,9 @@ function tarifKartiOlustur(tarif){
     tarifAciklama.textContent = tarif.aciklama;
     tarifPorsiyonu.textContent = "Porsiyon: " + tarif.porsiyon;
     tarifSuresi.textContent = "Süre: " + tarif.sure;
+    detayButton.textContent = "Tarifi gör";
+    detayButton.type = "button";
+    detayButton.setAttribute("aria-expanded", "false");
     kart.classList.add("tarif-karti");
     baslik.classList.add("tarif-basligi");
     favoriButton.classList.add("favori-button"); 
@@ -43,6 +47,18 @@ function tarifKartiOlustur(tarif){
     tarifAciklama.classList.add("tarif-aciklamasi");
     tarifPorsiyonu.classList.add("tarif-porsiyonu");
     tarifSuresi.classList.add("tarif-suresi");
+    detayButton.classList.add("detay-button");
+    const detayKutusu = detayKutusuOlustur(tarif);
+    detayButton.addEventListener("click", function(){
+        detayKutusu.hidden = !detayKutusu.hidden;
+        const acikMi = !detayKutusu.hidden;
+        detayButton.setAttribute("aria-expanded", acikMi);
+        if(acikMi){
+            detayButton.textContent = "Tarifi gizle";
+        }else{
+            detayButton.textContent = "Tarifi gör";
+        }
+    });
     favoriButton.addEventListener("click", function(){
         let favoriler = favorileriOku();
         if(favoriler.includes(tarif.id)){
@@ -63,7 +79,35 @@ function tarifKartiOlustur(tarif){
     kart.appendChild(tarifAciklama);
     kart.appendChild(tarifPorsiyonu);
     kart.appendChild(tarifSuresi);
+    kart.appendChild(detayButton);
+    kart.appendChild(detayKutusu);
     return kart;
+}
+function detayKutusuOlustur(tarif){
+    const kutu = document.createElement("div");
+    const malzemeBasligi = document.createElement("h3");
+    const yapilisBasligi = document.createElement("h3");
+    const sirasizListe = document.createElement("ul");
+    const siraliListe = document.createElement("ol");
+    malzemeBasligi.textContent = "Malzemeler";
+    yapilisBasligi.textContent = "Yapılış";
+    kutu.classList.add("tarif-detay");
+    kutu.hidden = true;
+    for(const malzeme of tarif.malzemeler){
+        const malzemeOgesi = document.createElement("li");
+        malzemeOgesi.textContent = malzeme;
+        sirasizListe.appendChild(malzemeOgesi);
+    }
+    for(const adim of tarif.yapilis){
+        const adimOgesi = document.createElement("li");
+        adimOgesi.textContent = adim;
+        siraliListe.appendChild(adimOgesi);
+    }
+    kutu.appendChild(malzemeBasligi);
+    kutu.appendChild(sirasizListe);
+    kutu.appendChild(yapilisBasligi);
+    kutu.appendChild(siraliListe);
+    return kutu;
 }
 function tarifleriGoster(liste){
     let listeUzunlugu = liste.length;

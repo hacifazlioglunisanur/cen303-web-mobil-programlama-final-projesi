@@ -234,6 +234,39 @@ form{
 #gonder:hover{
     background-color: var(--ana-renk);
 }
+.detay-button{
+    background-color: var(--ana-renk);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-family: inherit;
+    margin-top: 0.5rem;
+    transition: background-color 0.2s;
+}
+.detay-button:hover{
+    background-color: var(--vurgu-rengi);
+}
+.detay-button:focus{
+    outline: 2px solid var(--vurgu-rengi);
+}
+.tarif-detay{
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--ana-renk);
+}
+.tarif-detay h3{
+    font-size: 1.1rem;
+    margin: 0.5rem 0;
+}
+.tarif-detay ul, .tarif-detay ol{
+    padding-left: 1.25rem; 
+}
+.tarif-detay li{
+    margin-bottom: 0.35rem;
+    font-size: 0.95rem;
+}
 @media (max-width: 700px){
     .menu-butonu{
         display: block;
