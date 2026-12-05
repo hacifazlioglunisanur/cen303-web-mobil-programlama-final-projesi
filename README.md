@@ -91,4 +91,74 @@ Projede harici bir API kullanılmadı. Tarif verileri, projenin içindeki `data.
 
 ## Yapay zekâ kullanım beyanı
 
+Bu projede yapay zekâ olarak **Claude** (Anthropic) kullandım. Claude'a "öğretmenim" rolü verdim: beni yönlendirsin, ama tüm işi yapmasın. Genel olarak şöyle çalıştık: Claude konuyu anlattı ve ne yapmam gerektiğini söyledi, kodu ben yazdım. Hata aldığımda önce kendim çözmeye çalıştım, takıldığımda hatanın yerini veya genel yazımı Claude gösterdi, kendi koduma uyarlamayı ben yaptım. Claude yazdığım kodu inceleyip hataları da gösterdi. Bir dosyanın veya fonksiyonun tamamını Claude yazmadı. README metinleri ve `favicon.svg` içeriği bunun istisnasıdır, aşağıda ayrıca belirttim. Bazı özellikler için ayrıca Google aramasından yardım aldım.
+
+### Claude'un yardım ettiği yerler
+
+**Proje planı ve iskelet**
+- Proje iskeletini Claude'un yönlendirmesiyle kendim kurdum.
+
+**HTML**
+- `index.html`'i baştan kendim yazdım. Kodumdaki görünmez hataları (yazım hataları gibi) Claude fark ettirdi.
+- Tarif arama alanında boş bir `label` kullandığımı Claude'un uyarısıyla fark ettim.
+- `aria-live`, `aria-expanded` gibi erişilebilirlik özellikleri için Claude yönlendirdi, kodu ben yazdım.
+- `data.json` yapısını çoğunlukla kendim yazdım. Claude yalnızca `gorselAlt` alanına görselde gördüğümü yazmam gerektiği konusunda beni uyardı, ben düzelttim.
+
+**CSS**
+- Header, kart ve Grid kurallarını yazarken Claude yön verdi, kodu ben yazdım. **Claude'un doğrudan verdiği satırlar:** `grid-template-columns` değeri, `box-shadow` için örnek değer ve `@media` sözdizimi örneği.
+- Kendi bulup düzelttiğim hatalar: `body`'ye `padding: 0` yazıp sonra `margin: 0` olması (margin–padding karışıklığı), sınıf adı uyuşmazlığı (`menu-button` / `menu-butonu`, DevTools ile buldum).
+- Claude'un işaret ettiği, düzeltmeyi benim yaptığım hatalar: `order` ve `width` kurallarının doğrudan çocuk öğeye yazılması gerektiği, koyu temada `--yazi-rengi` eksik olduğu için yazıların kaybolması, `margin-left: auto` ve `padding-top`'ın yanlış yere yazılması.
+- Footer'ın sayfa altına sabitlenmesinde `display: flexbox` yazım hatasını Claude gösterdi, düzeltmeyi ben yaptım. Favori düğmesi hover rengindeki çakışmanın nedenini Claude açıkladı. Hover renginin mor olmasına ve iki hover kuralını tek kuralda birleştirmeye ben karar verdim.
+- `.form-group input` gibi seçicilerin hangi öğeyi etkilediğini (seçici özgüllüğü) Claude açıkladı.
+- `<a>` ve `<button>` farkını kendi cümlelerimle öğrendim ve yazdım.
+- **`favicon.svg` dosyasının içeriğini Claude verdi.** `<link>` etiketini üç sayfaya ben ekledim ve test ettim.
+
+**JavaScript**
+- **Arama ve filtre:** `filter` fonksiyonunun `return` ile çalışma mantığı, `includes` ve `toLocaleLowerCase("tr")` kullanımı, closure fikri ve `filter`'ın yeni dizi döndürmesi konularında Claude yön verdi. Kodu kendim yazdım. Birleşik filtreyi ve "tarif bulunamadı" mesajını ben yazdım, mesajdaki hatayı kendim bulup düzelttim. `localStorage` ve `JSON.stringify/parse` kullanımında da Claude yönlendirdi, ben yazdım.
+- **`fetch`, `async/await`, yükleniyor ve hata durumu:** Claude yönlendirdi, kodu ben yazdım.
+- **`createElement` ile tarif kartları:** Başlangıçta Claude genel yazılışı gösterdi, içeriği tek başıma yazdım. Sonraki yerlerde yalnızca "şunu ekle" şeklinde yönlendirildim.
+- **"Tarifi gör / gizle" düğmesi:** Claude yönlendirdi, kodu ben yazdım, takıldığım yerde yardım aldım. Detay kutusunun içeriğini ve JSON'daki malzeme ve yapılış verilerini kendi araştırmamla yazdım.
+- **Mobil menü ve tema düğmesi:** Claude yönlendirdi. Hata çıkınca kendim çözmeye çalıştım, çözemediğimde (örneğin `aria-label` güncelleme) Claude nasıl yazılacağını gösterdi, kendi koduma uyarlamayı ben yaptım.
+- **Favori düğmesi:** Claude yönlendirdi, takıldığımda genel yazımı gösterdi, uyarlamayı ben yaptım.
+- **İletişim formu:** `submit`, `preventDefault`, `novalidate` ve `nextElementSibling` konularında Claude yönlendirdi, kodu ben yazdım. Tırnak içine `.value.trim()` yazma hatasının ve doğrulama kodunun yanlış yere yazılması hatasının yerini Claude gösterdi, düzeltmeyi ben yaptım. Beş farklı form senaryosunu (boş, kısa, geçersiz e-posta, boşluk, geçerli) ben test ettim.
+
+**Test ve yayın**
+- Test listelerini ve DevTools yöntemlerini Claude verdi, testleri ben yaptım. Siteyi farklı cihaz boyutlarında ve gerçek telefonda test ettim.
+- GitHub Pages ile yayına alma adımlarında Claude yönlendirdi, ben uyguladım.
+
+**README**
+- Bölüm sırasını Claude önerdi.
+- **"Projenin amacı":** Fikir ve içerik benim, cümleleri Claude düzenleyip Markdown biçimine getirdi. Özellik listesi için Claude önerdi, cümleleri bana göre düzenlendi.
+- **"Sayfaların açıklaması", "Kullanılan API" ve "Bilinen sınırlamalar ve kaynaklar":** Bilgileri, notları ve sayfa davranışlarını ben verdim, metinleri Claude yazdı.
+- **Bu beyan:** Günlük olarak tuttuğum notlardan ve sorulara verdiğim cevaplardan Claude hazırladı, ben kontrol ettim.
+- Ekran görüntülerinin çekilmesi, adlandırılması ve küçültülmesini ben yaptım. Görüntülerin README'ye yerleştirilme biçimini (`<img width>`) Claude önerdi.
+
+### Benim yaptıklarım
+- Tüm tasarım kararları, tarif içerikleri, görsel seçimi ve sitenin kodunun tamamı (yukarıda belirtilen küçük satır örnekleri ve `favicon.svg` dışında) bana aittir.
+- Claude'un önerdiği şeylerin hepsini sorgulayıp denedim, yanlış çalışanları kendim düzelttim.
+
 ## Bilinen sınırlamalar ve kaynaklar
+
+### Bilinen sınırlamalar
+
+- **E-posta kontrolü:** İletişim formunda e-posta alanı yalnızca `@` işaretinin varlığına bakıyor. Tam doğrulama için düzenli ifade (regex) kullanılabilir.
+- **Form gönderimi:** İletişim formu bilgiyi bir sunucuya göndermiyor, yalnızca başarı mesajı gösterip formu temizliyor.
+- **Tarif sayısı:** Site demo sürümündedir ve şu an 6 tarif içerir.
+- **Tarayıcıya özel veriler:** Favoriler ve tema tercihi tarayıcının `localStorage` alanında saklanır, bu yüzden başka bir cihaz veya tarayıcıda görünmez.
+
+### Kaynaklar
+
+**Tarifler:** Tarifler Nefis Yemek Tarifleri (nefisyemektarifleri.com) sitesindeki tariflerden yola çıkılarak hazırlandı. Yapılış adımları kendi cümlelerimle yeniden yazıldı, pişirme değerleri kendi denemelerime göre ayarlandı.
+
+**Görseller:**
+
+| Tarif | Fotoğrafçı | Kaynak |
+|---|---|---|
+| Chocolate Chip Cookie | Jennifer Pallian | [Unsplash](https://unsplash.com/photos/close-up-photo-of-baked-cookies-OfdDiqx8Cz8) |
+| Brownie | Anna Przepiorka | [Unsplash](https://unsplash.com/photos/a-pile-of-brownies-sitting-on-top-of-a-white-plate-LjtviHokbr4) |
+| Çift renkli kek | Arina Krasnikova | [Pexels](https://www.pexels.com/tr-tr/fotograf/gida-yemek-yiyecek-kesme-tahtasi-6212515/) |
+| Haşhaşlı kek | özlem kara | [Pexels](https://www.pexels.com/tr-tr/fotograf/istanbul-da-turk-cayi-ve-tatlisi-sunan-kafe-36901109/) |
+| Yalancı tavuk göğsü | Gül Işık | [Pexels](https://www.pexels.com/tr-tr/fotograf/gida-yemek-yiyecek-el-20488815/) |
+| Sufle | rumeysabostan_ | [Pexels](https://www.pexels.com/tr-tr/fotograf/sicak-bir-ortamda-lezzetli-cikolatali-tatlilar-41335997/) |
+
+**Yazı tipleri:** [Google Fonts](https://fonts.google.com/) üzerinden Playfair Display ve Plus Jakarta Sans.
