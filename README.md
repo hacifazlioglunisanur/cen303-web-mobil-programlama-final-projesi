@@ -65,8 +65,8 @@ Projede harici bir API kullanılmadı. Tarif verileri, projenin içindeki `data.
 <img src="img/ekran-goruntuleri/ana-sayfa-karanlik.png" alt="Ana sayfa, karanlık tema" width="390">
 
 ### Tarifler Sayfası
-<img src="img/ekran-goruntuleri/tarifler-sayfasi-acik.png" alt="Tarif sayfası, açık tema" width="390"> 
-<img src="img/ekran-goruntuleri/tarif-sayfasi-karanlik.png" alt="Tarif sayfası, karanlık tema" width="460">
+<img src="img/ekran-goruntuleri/tarifler-sayfasi-acik.png" alt="Tarif sayfası, açık tema" width="325"> 
+<img src="img/ekran-goruntuleri/tarif-sayfasi-karanlik.png" alt="Tarif sayfası, karanlık tema" width="500">
 
 <img src="img/ekran-goruntuleri/tarifler-yuklenemedi-hata-mesaji.png" alt="Tarif sayfası, tarifler yüklenemedi hata mesajı" width="400">
 <img src="img/ekran-goruntuleri/tarif-bulunamadi-mesaji-acik.png" alt="Tarif sayfası, tarif bulunamadı mesajı" width="420">

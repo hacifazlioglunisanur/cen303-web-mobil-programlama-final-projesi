@@ -124,8 +124,8 @@
                    "Ardından buzdolabında 15-20 dakika beklettikten sonra kekin üstüne sürelim.",
                    "Son olarak üzerine biraz haşhaş serpip servis yapabilirsiniz."
                   ],
-        "gorsel":"img/hashasli-revani.jpg",
-        "gorselAlt":"Mavi Bir Tabakta Servis Edilmiş Bir Dilim Haşhaşlı Revani"
+        "gorsel":"img/hashasli-kek.jpg",
+        "gorselAlt":"Mavi Bir Tabakta Üzerinde Krema İle Servis Edilmiş Bir Dilim Haşhaşlı Revani"
     },
     {
         "id":5,
@@ -156,8 +156,8 @@
                    "Önceden ısıtılmış 175 derecelik fırında 40 dakika pişirelim.",
                    "Kekimizin ilk sıcaklığı çıkınca servis edebilirsiniz."
         ],
-        "gorsel":"img/cift-tarafli-kek.jpg",
-        "gorselAlt":"Gri Bir Tabakta Servis Edilmiş 4 Adet Çift Renkli Kek"
+        "gorsel":"img/cift-renkli-kek.jpg",
+        "gorselAlt":"Tahta Bir Sunumlukta Dilimlenmiş Çift Renkli Kek"
     },
     {
         "id":6,
@@ -189,6 +189,6 @@
                    "Sonra ister pudra şekeriyle ister dondurmayla ister de sade bir şekilde servis edebilirsiniz."
         ],
         "gorsel":"img/sufle.jpg",
-        "gorselAlt":"Tatlı Tabağında Kasede Yanında Dondurma Servis Edilmiş Sufle"
+        "gorselAlt":"Tahta Sunumlukta Yan Yana Dizilmiş 4 Adet Sufle"
     }
 ]
