@@ -46,7 +46,7 @@ Sayfanın üstünde site adı, ana menü ve tema düğmesi bulunur. Dar ekranlar
 
 Sayfanın üstünde bir arama kutusu ve bir kategori seçme kutusu bulunur. Kullanıcı arama kutusuna yazdıkça tarifler anında süzülür, kategori seçince de liste o kategoriye göre güncellenir. İkisi birlikte kullanılabilir. Eşleşen tarif yoksa kullanıcıya bilgi mesajı gösterilir. Tarifler `data.json` dosyasından yüklenir. Yükleme sırasında "yükleniyor", yükleme başarısız olursa hata mesajı görünür.
 
-Her tarif kartında başlık, favori düğmesi, tarifin görseli, kısa açıklama, hazırlık süresi ve porsiyon bilgisi bulunur. Favori düğmesine basınca tarif favorilere eklenir veya çıkarılır. Favoriler tarayıcıda saklandığı için sayfa yenilense de korunur. "Tarifi gör" düğmesi, tarifin malzemelerini ve yapılış adımlarını açar. Düğmeye tekrar basınca bu bölüm kapanır.
+Her tarif kartında başlık, favori düğmesi, tarifin görseli, kısa açıklama, hazırlık ve pişirme süresi ile porsiyon bilgisi bulunur. Favori düğmesine basınca tarif favorilere eklenir veya çıkarılır. Favoriler tarayıcıda saklandığı için sayfa yenilense de korunur. "Tarifi gör" düğmesi, tarifin malzemelerini ve yapılış adımlarını açar. Düğmeye tekrar basınca bu bölüm kapanır.
 
 ### İletişim sayfası (`iletisim.html`)
 
@@ -160,6 +160,11 @@ Bu projede yapay zekâ olarak **Claude** (Anthropic) kullandım. Claude'a "öğr
 **Test ve yayın**
 - Test listelerini ve DevTools yöntemlerini Claude verdi, testleri ben yaptım. Siteyi farklı cihaz boyutlarında ve gerçek telefonda test ettim.
 - GitHub Pages ile yayına alma adımlarında Claude yönlendirdi, ben uyguladım.
+
+**Kod dondurma öncesi son tarama**
+- Claude tüm dosyalarımı inceleyip küçük düzeltmeler önerdi: `data.json`'daki yazım hataları, Haşhaşlı Revani adımındaki eksik pişirme süresi, kullanılmayan bir CSS değişkeni, bir değişken adındaki yazım hatası ve menü düğmesinin `aria-label` değerinin duruma göre değişmesi. Düzeltmeleri ben yaptım.
+- `aria-label` için ilk denemem yanlıştı (`setAttribute` yerine `localStorage` kullanmıştım). Claude yanlışın nerede olduğunu gösterdi, doğrusunu ben yazdım.
+- Commit mesajlarının bir kısmı için Claude öneri verdi, ben commit edip yazdım. 
 
 **README**
 - Bölüm sırasını Claude önerdi.
