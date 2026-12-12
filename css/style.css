@@ -12,7 +12,6 @@
     --hata-rengi:rgb(192, 38, 59);
     --basari-rengi:rgb(34, 139, 84);
     --alan-arka-plan-rengi: rgb(255, 255, 255);
-    --vurgu-acik-rengi: rgb(255, 182, 193);
 }
 html.koyu-tema{
     color-scheme: dark;
@@ -20,7 +19,6 @@ html.koyu-tema{
     --yazi-rengi: rgb(240, 230, 238);
     --kart-arka-plan-rengi: rgb(40, 31, 38);
     --alan-arka-plan-rengi: rgb(52, 42, 50);
-    --vurgu-acik-rengi: rgb(110, 40, 65);
     --hata-rengi:rgb(255, 120, 135);
     --basari-rengi: rgb(90, 200, 140);
 }

@@ -62,8 +62,8 @@ function tarifKartiOlustur(tarif){
     favoriButton.addEventListener("click", function(){
         let favoriler = favorileriOku();
         if(favoriler.includes(tarif.id)){
-             favoriler = favoriler.filter(function(cikarilicakId){
-                return cikarilicakId !== tarif.id;
+             favoriler = favoriler.filter(function(cikarilacakId){
+                return cikarilacakId !== tarif.id;
             });
         }else{
             favoriler.push(tarif.id);
@@ -130,6 +130,11 @@ if (menuButonu){
     menuButonu.addEventListener("click", function(){
        let acikMi = nav.classList.toggle("nav-acik"); 
        menuButonu.setAttribute("aria-expanded", acikMi);
+       if(acikMi){
+        menuButonu.setAttribute("aria-label", "Menüyü kapat");
+       }else{
+        menuButonu.setAttribute("aria-label", "Menüyü aç");
+       }
     });
 }
 const kategoriSecme = document.getElementById("kategori-secme");
@@ -148,8 +153,8 @@ function tarifleriFiltrele(){
     let arananMetin = (tarifArama.value).toLocaleLowerCase("tr");
     let seciliKategori = kategoriSecme.value;
     const arananTarifler = tumTarifler.filter(function(tarif){
-        let asilMetin = (tarif.ad).toLocaleLowerCase("tr");
-        let adUyuyor = asilMetin.includes(arananMetin);
+        let tarifinGercekAdi = (tarif.ad).toLocaleLowerCase("tr");
+        let adUyuyor = tarifinGercekAdi.includes(arananMetin);
         let kategoriUyuyor = (seciliKategori === "tumu") || (seciliKategori === tarif.kategori);
         return adUyuyor && kategoriUyuyor;
     });
